@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100d">
+<title>EatIllam Cafe — Chaya, Snacks & Good Vibes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd22f;--bg:#10100d;--panel:#1b1b16;--cream:#fff9e9;--muted:#b8b5a7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:absolute;inset:0 0 auto;z-index:10;background:#10100dbb;backdrop-filter:blur(14px)}
+.logo{font-size:1.55rem;font-weight:800;letter-spacing:-1.4px}.logo span{color:var(--gold)}nav{display:flex;gap:32px}nav a{font-size:.9rem;color:#eee8d5;transition:.25s}nav a:hover{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:13px 21px;border-radius:40px;background:var(--gold);color:#15140e;font-weight:800;font-size:.9rem;box-shadow:0 8px 28px #ffd22f2b;transition:transform .25s,box-shadow .25s}.pill:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ffd22f55}
+.hero{min-height:760px;padding:150px 7% 70px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:650px;height:650px;right:2%;top:10%;border-radius:50%;background:radial-gradient(circle,#ffd22f1d,transparent 67%);filter:blur(18px)}
+.kicker{color:var(--gold);font-size:.75rem;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{font-family:"Playfair Display",serif;font-size:clamp(3.8rem,7.1vw,7.2rem);line-height:.92;letter-spacing:-4px;margin:22px 0 24px}h1 span{color:var(--gold);font-style:italic}.lead{max-width:490px;color:var(--muted);font-size:1.05rem;line-height:1.85}
+.actions{display:flex;gap:14px;align-items:center;margin-top:32px}.outline{padding:12px 20px;border:1px solid #ffffff4a;border-radius:40px;font-weight:700;transition:.25s}.outline:hover{border-color:var(--gold);color:var(--gold)}
+.note{margin-top:35px;color:#8e8b7f;font-size:.78rem;letter-spacing:1px}
+#sceneWrap{height:550px;position:relative;perspective:1000px;cursor:grab}#sceneWrap:active{cursor:grabbing}#teaScene{width:100%;height:100%;display:block;outline:none}
+.scene-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#bcb7a4;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#11110dcc;border:1px solid #ffffff20;padding:10px 15px;border-radius:30px;pointer-events:none}
+.section{padding:100px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2,.story h2{font-family:"Playfair Display",serif;font-size:clamp(2.6rem,5vw,4.5rem);letter-spacing:-2px;margin:10px 0}.section-head h2 span,.story h2 span{color:var(--gold)}.section-head p{max-width:370px;color:var(--muted);line-height:1.75;margin:0}
+.menu-section{background:linear-gradient(180deg,#191912,#12120e)}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.menu-item{min-height:310px;padding:25px;border:1px solid #ffffff17;border-radius:22px;background:linear-gradient(145deg,#24231a,#171711);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .35s,border-color .35s;will-change:transform}
+.menu-item:hover{border-color:#ffd22f77;transform:translateY(-8px) rotateX(3deg) rotateY(-3deg)}
+.menu-item:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffd22f10;right:-60px;top:-65px;filter:blur(5px)}
+.food{font-size:4.4rem;display:block;margin:12px 0 25px;filter:drop-shadow(0 15px 12px #0009);transform:translateZ(28px)}
+.menu-item small{color:var(--gold);font-weight:800;letter-spacing:2px}.menu-item h3{font-family:"Playfair Display",serif;font-size:1.6rem;margin:0 0 9px}.menu-item p{color:var(--muted);font-size:.9rem;line-height:1.65;margin:0}
+.menu-item .num{position:absolute;right:22px;bottom:18px;color:#ffffff36;font-size:2rem;font-weight:800}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.story-visual{height:420px;border-radius:28px;border:1px solid #ffffff1a;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 43%,#ffd22f45,transparent 40%),linear-gradient(145deg,#2b291d,#15150f)}
+.story-cup{font-size:10rem;filter:drop-shadow(0 25px 22px #000a);animation:bob 4s ease-in-out infinite}.ring{position:absolute;width:290px;height:290px;border:1px solid #ffd22f70;border-radius:50%;transform:rotateX(70deg);animation:spin 14s linear infinite}.story-copy p{color:var(--muted);line-height:1.9}.tagline{font-family:"Playfair Display",serif;font-size:1.35rem;color:var(--gold);font-style:italic;margin-top:25px}
+.cta{margin:0 7% 90px;padding:55px;border-radius:28px;background:linear-gradient(110deg,#ffd22f,#f0a91a);color:#17150d;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font-family:"Playfair Display",serif;font-size:clamp(2rem,4vw,3.5rem);margin:0 0 8px}.cta p{margin:0;color:#403412}.cta .pill{background:#15140e;color:var(--gold);box-shadow:none}
+footer{padding:32px 7%;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:20px;color:#969284;font-size:.82rem}footer .logo{color:var(--cream)}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-17px) rotate(7deg)}}@keyframes spin{to{transform:rotateX(70deg) rotateZ(360deg)}}
+@media(max-width:850px){header{padding:0 5%}nav{display:none}.hero{grid-template-columns:1fr;padding:135px 6% 20px;text-align:center}.lead{margin:auto}.actions{justify-content:center}.note{margin-bottom:0}#sceneWrap{height:440px}.section{padding:75px 6%}.section-head{display:block}.section-head p{margin-top:15px}.menu-grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr;gap:35px}.story-visual{height:330px}.cta{margin:0 6% 65px;padding:35px;display:block}.cta .pill{margin-top:24px}footer{padding:28px 6%;flex-direction:column;text-align:center}}
+@media(max-width:540px){h1{font-size:4rem;letter-spacing:-2px}.menu-grid{grid-template-columns:1fr}.menu-item{min-height:260px}#sceneWrap{height:370px}.hero{min-height:auto}.section-head h2,.story h2{font-size:2.8rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">Eat<span>Illam</span>.</a><nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a></nav><a class="pill" href="#menu">Explore menu <span>↗</span></a></header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy reveal"><div class="kicker">A little cup of happiness</div><h1>Chaya.<br><span>Snacks.</span><br>Good vibes.</h1><p class="lead">Your everyday adda for strong Kerala tea, delicious bites and conversations that never get old. Come in, slow down and feel at home.</p><div class="actions"><a class="pill" href="#menu">Discover the menu ↗</a><a class="outline" href="#story">Our story</a></div><div class="note">BREWED WITH LOVE · SERVED WITH A SMILE</div></div>
+ <div id="sceneWrap" aria-label="Interactive 3D glass of Kerala tea"><canvas id="teaScene"></canvas><div class="scene-hint">↔ Drag to rotate the chaya glass</div></div>
+</section>
+<section class="section menu-section" id="menu"><div class="section-head reveal"><div><div class="kicker">Made for your cravings</div><h2>Good things<br><span>on the menu.</span></h2></div><p>From a comforting glass of Kerala chaya to the crispy evening favourites — find your next little happiness.</p></div>
+ <div class="menu-grid">
+  <article class="menu-item reveal"><small>01 / TEA TIME</small><span class="food">☕</span><h3>Kerala Chaya</h3><p>Strong, milky and perfectly brewed. The classic that brings everyone together.</p><span class="num">01</span></article>
+  <article class="menu-item reveal"><small>02 / CRISPY BITES</small><span class="food">🥟</span><h3>Evening Snacks</h3><p>Golden, crunchy bites made for a fresh glass of hot tea.</p><span class="num">02</span></article>
+  <article class="menu-item reveal"><small>03 / LOCAL LOVE</small><span class="food">🍌</span><h3>Banana Fritters</h3><p>Sweet, warm and wonderfully nostalgic. A Kerala tea-shop favourite.</p><span class="num">03</span></article>
+ </div>
+</section>
+<section class="section story" id="story"><div class="story-visual reveal"><div class="ring"></div><div class="story-cup">🍵</div></div><div class="story-copy reveal"><div class="kicker">More than just a cafe</div><h2>Made for <span>togetherness.</span></h2><p>At EatIllam, the best moments happen over a simple cup of chaya. We're bringing the warmth of a neighbourhood tea shop into a fresh, feel-good cafe experience.</p><div class="tagline">“Nalla chaya. Nalla company.”</div></div></section>
+<section class="cta reveal"><div><h2>Your chaya break is calling.</h2><p>Drop by, bring your people and make a moment of it.</p></div><a class="pill" href="#home">Back to top ↑</a></section>
+</main>
+<footer><a class="logo" href="#home">Eat<span>Illam</span>.</a><span>Good tea. Good people. Good times.</span><span>© 2026 EatIllam Cafe</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script>
+(() => {
+ const canvas=document.getElementById('teaScene'), wrap=document.getElementById('sceneWrap');
+ if(!window.THREE){canvas.outerHTML='<div style="height:100%;display:grid;place-items:center;font-size:9rem">☕</div>';return;}
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.2,8.5);
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.AmbientLight(0xffffff,1.25));
+ const key=new THREE.PointLight(0xffd36b,95,30);key.position.set(3,4,4);scene.add(key);
+ const rimLight=new THREE.PointLight(0x9bc8bb,55,25);rimLight.position.set(-4,1,2);scene.add(rimLight);
+ const group=new THREE.Group();scene.add(group);
+ const glassMat=new THREE.MeshPhysicalMaterial({color:0xd7f0e6,metalness:0,roughness:.08,transmission:.88,thickness:.35,transparent:true,opacity:.36,ior:1.25,clearcoat:1});
+ const teaMat=new THREE.MeshStandardMaterial({color:0x9a451b,roughness:.24,metalness:.04});
+ const rimMat=new THREE.MeshStandardMaterial({color:0xe5f1e9,metalness:.25,roughness:.18});
+ // Tapered glass body and tea surface
+ const glassGeo=new THREE.CylinderGeometry(.93,1.13,2.15,96,1,true);
+ const glass=new THREE.Mesh(glassGeo,glassMat);glass.position.y=.02;group.add(glass);
+ const bottom=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,.09,96),glassMat);bottom.position.y=-1.06;group.add(bottom);
+ const tea=new THREE.Mesh(new THREE.CylinderGeometry(.91,1.07,1.17,96,1,false),teaMat);tea.position.y=-.47;group.add(tea);
+ const surface=new THREE.Mesh(new THREE.CircleGeometry(.91,96),new THREE.MeshStandardMaterial({color:0xb45b28,roughness:.25}));surface.rotation.x=-Math.PI/2;surface.position.y=.12;group.add(surface);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.94,.075,16,100),rimMat);rim.rotation.x=Math.PI/2;rim.position.y=1.1;group.add(rim);
+ // Glass handle: curved torus segment look using a torus with hidden inner overlap
+ const handle=new THREE.Mesh(new THREE.TorusGeometry(.57,.105,18,80,Math.PI*1.35),glassMat);handle.position.set(1.13,.05,0);handle.rotation.z=-Math.PI*.68;group.add(handle);
+ const baseRing=new THREE.Mesh(new THREE.TorusGeometry(.85,.035,12,80),rimMat);baseRing.rotation.x=Math.PI/2;baseRing.position.y=-1.1;group.add(baseRing);
+ // Floating steam ribbons
+ const steamMat=new THREE.MeshBasicMaterial({color:0xfff1d4,transparent:true,opacity:.48});
+ const steamLines=[];
+ for(let i=0;i<3;i++){const pts=[];for(let j=0;j<=24;j++){let t=j/24;pts.push(new THREE.Vector3((i-1)*.28+Math.sin(t*5+i)*.12,1.25+t*1.3,Math.cos(t*4+i)*.08));}
+  const curve=new THREE.CatmullRomCurve3(pts);const line=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.018,6,false),steamMat);group.add(line);steamLines.push(line);}
+ // Decorative orbit
+ const orbit=new THREE.Mesh(new THREE.TorusGeometry(2.05,.008,8,150),new THREE.MeshBasicMaterial({color:0xffd22f,transparent:true,opacity:.55}));orbit.rotation.x=1.18;orbit.rotation.y=.25;group.add(orbit);
+ const bead=new THREE.Mesh(new THREE.SphereGeometry(.075,20,20),new THREE.MeshStandardMaterial({color:0xffd22f,emissive:0x9b6800,emissiveIntensity:.6}));bead.position.set(1.86,.7,.5);group.add(bead);
+ // Ground shadow and subtle floating particles
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.3;group.add(shadow);
+ const particles=new THREE.Group();scene.add(particles);
+ for(let i=0;i<32;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.018+Math.random()*.025,8,8),new THREE.MeshBasicMaterial({color:0xffd22f,transparent:true,opacity:.55}));m.position.set((Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*2);particles.add(m);}
+ let targetX=0,targetY=0,dragging=false,lastX=0,lastY=0,auto=true;
+ function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(wrap);resize();
+ wrap.addEventListener('pointerdown',e=>{dragging=true;auto=false;lastX=e.clientX;lastY=e.clientY;wrap.setPointerCapture(e.pointerId)});
+ wrap.addEventListener('pointermove',e=>{if(!dragging)return;targetY+=(e.clientX-lastX)*.009;targetX+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;});
+ wrap.addEventListener('pointerup',()=>{dragging=false;setTimeout(()=>auto=true,1800)});
+ wrap.addEventListener('pointercancel',()=>dragging=false);
+ let tick=0;
+ function animate(){requestAnimationFrame(animate);tick+=.012;if(auto&&!dragging)targetY+=.004;
+  group.rotation.y+=(targetY-group.rotation.y)*.055;group.rotation.x+=(targetX-group.rotation.x)*.055;
+  group.position.y=Math.sin(tick*1.25)*.09;steamLines.forEach((s,i)=>{s.position.x=Math.sin(tick*1.2+i)*.045;s.material.opacity=.28+Math.sin(tick*2+i)*.12;});
+  orbit.rotation.z+=.002;bead.position.y=.7+Math.sin(tick*1.7)*.08;particles.rotation.y+=.0008;
+  renderer.render(scene,camera);
+ }animate();
+})();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.menu-item').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<850)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`translateY(-8px) rotateX(${-y*8}deg) rotateY(${x*9}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+</script>
+</body>
+</html>
